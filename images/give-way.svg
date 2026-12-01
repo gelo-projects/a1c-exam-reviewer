@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160"><circle cx="80" cy="80" r="68" fill="#fff" stroke="#e90031" stroke-width="12"/><path d="M48 54h64v18H48zm0 34h64v18H48z" fill="#223"/><path d="M62 92l-22 20m58-20l22 20" fill="none" stroke="#223" stroke-width="10"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Give way to oncoming traffic sign">
+  <circle cx="80" cy="80" r="68" fill="#fff" stroke="#d71920" stroke-width="12"/>
+  <path d="M55 116V50m0 0-17 18m17-18 17 18" fill="none" stroke="#222" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M105 44v66m0 0-17-18m17 18 17-18" fill="none" stroke="#d71920" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

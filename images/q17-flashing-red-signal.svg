@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" role="img" aria-label="Flashing red traffic signal">
+  <path d="M80 9v20m0 142v20M9 100h20m102 0h20M30 50l14 14m72 72 14 14m0-100-14 14m-72 72-14 14" stroke="#d71920" stroke-width="7" stroke-linecap="round"/>
+  <rect x="38" y="30" width="84" height="140" rx="18" fill="#242424"/>
+  <circle cx="80" cy="100" r="27" fill="#d71920"/>
+  <circle cx="71" cy="91" r="7" fill="#ffb5b5" opacity=".8"/>
+</svg>

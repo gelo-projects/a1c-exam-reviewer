@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Red octagonal STOP sign">
+  <path d="m55 10 70 0 45 45 0 70-45 45-70 0L10 125 10 55Z" fill="#d71920" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+  <path d="m58 22 64 0 36 36 0 64-36 36-64 0-36-36 0-64Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+  <text x="90" y="101" fill="#fff" font-family="Arial, sans-serif" font-size="35" font-weight="700" text-anchor="middle" letter-spacing="2">STOP</text>
+</svg>

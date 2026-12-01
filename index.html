@@ -141,24 +141,15 @@
       outline: 3px solid rgba(36, 107, 253, 0.28);
       outline-offset: 3px;
     }
-    .card-index {
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: var(--sky);
-      color: var(--blue);
-      font-size: 14px;
-      font-weight: 800;
-    }
+    .category-card-copy { width: 100%; }
     .card-title {
-      margin-top: 24px;
+      display: block;
       color: var(--navy);
       font-size: 21px;
       font-weight: 800;
     }
     .card-meta {
+      display: block;
       margin-top: 6px;
       color: var(--muted);
       font-size: 13px;
@@ -373,7 +364,7 @@
     ];
 
     const pdcMcFirstExam = [
-      { number: 1, question: "Pinagbabawal ang pumarada dito, sa loob ng anim na metro. Ano ang tawag dito?", visual_aid: "No parking warning sign", options: ["A. No parking", "B. Yield", "C. No entry"], correct: 0 },
+      { number: 1, question: "Ano ang ibig sabihin ng traffic light warning sign?", visual_aid: "Traffic light warning sign", options: ["A. Traffic light ahead", "B. No stopping at any time", "C. Pedestrian crossing ahead"], correct: 0 },
       { number: 2, question: "Babala na mag dahan-dahan, Ano ang ibig sabihin nito?", visual_aid: "Uneven road warning sign", options: ["A. Road bumps ahead", "B. Sharp curve", "C. Slippery road"], correct: 0 },
       { number: 3, question: "Ang sasakyan na mas malapit sa circle ang dapat mauna, ano ang tawag dito?", visual_aid: "Roundabout sign", options: ["A. Yield the vehicle inside", "B. Stop before every roundabout", "C. Overtake at the roundabout"], correct: 0 },
       { number: 4, question: "Ano ang ibig sabihin nito?", visual_aid: "Two-way traffic sign", options: ["A. Two-way traffic", "B. One-way road", "C. No overtaking"], correct: 0 },
@@ -389,7 +380,7 @@
       { number: 14, question: "Kapag ang pedestrian lane ay walang stop light, alin ang may right of way?", options: ["A. Pedestrians", "B. Motor vehicles", "C. Bicycles only"], correct: 0 },
       { number: 15, question: "Bawal pumarada dito, Ano ang tawag dito?", visual_aid: "PWD parking sign", options: ["A. PWD parking sign", "B. Loading zone", "C. Motorcycle lane"], correct: 0 },
       { number: 16, question: "Ayon sa Republic Act number 4136 ng section 35b, ilang kph dapat ang takbo sa mga interseksyon at matataong lugar?", options: ["A. 20 kph", "B. 30 kph", "C. 40 kph"], correct: 0 },
-      { number: 17, question: "Ano ang ibig sabihin ng patay sindi or flashing red light?", options: ["A. Stop completely, then proceed when safe", "B. Proceed without stopping", "C. Slow down only"], correct: 0 },
+      { number: 17, question: "Ano ang ibig sabihin ng patay sindi or flashing red light?", visual_aid: "Flashing red traffic signal", options: ["A. Stop completely, then proceed when safe", "B. Proceed without stopping", "C. Slow down only"], correct: 0 },
       { number: 18, question: "Ano ang ibig sabihin nito?", visual_aid: "Give way oncoming traffic sign", options: ["A. Give way to oncoming traffic", "B. Overtake oncoming traffic", "C. Proceed at full speed"], correct: 0 },
       { number: 19, question: "Pinapayagan ba ang pag overtake sa kanan kapag ang kalye ay mayroon dalawa o higit pang linya?", options: ["A. No, it is generally prohibited", "B. Yes, at any time", "C. Yes, without checking"], correct: 0 },
       { number: 20, question: "Ano ang ibig sabihin ng pabaligtad na tatsulok or inverted triangle?", options: ["A. Yield", "B. Stop", "C. No entry"], correct: 0 },
@@ -415,7 +406,7 @@
       { number: 40, question: "Ano ang ibig sabihin nito?", options: ["A. Refreshment stop", "B. Fuel stop", "C. Police ahead"], correct: 0 },
       { number: 41, question: "Ano ang tawag dito?", visual_aid: "Double solid white center line", options: ["A. Double solid white line", "B. Broken yellow line", "C. Stop line"], correct: 0 },
       { number: 42, question: "Ano ang tawag dito?", visual_aid: "Railroad crossing sign", options: ["A. Railroad crossing warning", "B. Tunnel ahead", "C. Bridge ahead"], correct: 0 },
-      { number: 43, question: "Ano ang tawag dito?", visual_aid: "Stop line pavement marking", options: ["A. Stop line", "B. Zebra crossing", "C. Rumble strip"], correct: 0 },
+      { number: 43, question: "Ano ang tawag dito?", visual_aid: "STOP pavement marking with stop line", options: ["A. STOP marking and stop line", "B. Zebra crossing", "C. Rumble strip"], correct: 0 },
       { number: 44, question: "Ano ang tawag dito?", visual_aid: "Bus lane sign", options: ["A. Bus lane", "B. Bicycle lane", "C. Motorcycle lane"], correct: 0 },
       { number: 45, question: "Nagbibigay babala na mag dahan-dahan dahil matalim ang kurbada, Ano ang tawag dito?", visual_aid: "Chevron curve sign", options: ["A. Chevron warning sign", "B. Stop sign", "C. Yield sign"], correct: 0 },
       { number: 46, question: "Ang tawag dito ay pedestrian lane, kapag may nakita ka ng nakatapak dito, ano ang dapat mong gawin?", visual_aid: "Zebra crossing pavement marking", options: ["A. Stop and give way", "B. Continue without slowing", "C. Overtake nearby vehicles"], correct: 0 },
@@ -898,10 +889,9 @@
           <h1 class="screen-heading">Choose your exam</h1>
           <p class="screen-intro">Select a PDC category to begin a guided practice exam.</p>
           <div class="categories">
-          ${categories.map((cat, i) => `
+          ${categories.map(cat => `
             <button class="category-card" onclick='startCategory(${JSON.stringify(cat)})'>
-              <span class="card-index">${String(i + 1).padStart(2, "0")}</span>
-              <span>
+              <span class="category-card-copy">
                 <span class="card-title">${cat.name}</span>
                 <span class="card-meta">${cat.name === "PDC Motorcycle" ? "1st Exam and Final Exam" : "Republic Acts, laws, markings, signs, and driving"}</span>
               </span>
@@ -950,10 +940,9 @@
           <h1 class="screen-heading">Select a topic</h1>
           <p class="screen-intro">Review traffic laws and driving knowledge before taking your exam.</p>
           <div class="categories">
-          ${pdcFourWheelCategories.map((cat, i) => `
+          ${pdcFourWheelCategories.map(cat => `
             <button class="category-card" onclick='startCategory(${JSON.stringify(cat)})'>
-              <span class="card-index">${String(i + 1).padStart(2, "0")}</span>
-              <span>
+              <span class="category-card-copy">
                 <span class="card-title">${cat.name}</span>
                 <span class="card-meta">${cat.count} questions${cat.hasImages ? " with visuals" : ""}</span>
               </span>
@@ -973,12 +962,10 @@
           <p class="screen-intro">Start with the 1st Exam or review the complete Final Exam set.</p>
           <div class="categories">
             <button class="exam-card" onclick="startPdcMotorcycleExam('first')">
-              <span class="card-index">01</span>
-              <span><span class="card-title">1st Exam</span><span class="card-meta">${pdcMcFirstExam.length} questions</span></span>
+              <span class="category-card-copy"><span class="card-title">1st Exam</span><span class="card-meta">${pdcMcFirstExam.length} questions</span></span>
             </button>
             <button class="exam-card" onclick="startPdcMotorcycleExam('final')">
-              <span class="card-index">02</span>
-              <span><span class="card-title">Final Exam</span><span class="card-meta">${pdcMcFinalExam.length} questions</span></span>
+              <span class="category-card-copy"><span class="card-title">Final Exam</span><span class="card-meta">${pdcMcFinalExam.length} questions</span></span>
             </button>
           </div>
           <div class="back-row"><button class="action-btn secondary" onclick="renderMenu()">Back</button></div>
@@ -988,20 +975,20 @@
 
     function getPdcMcImage(q) {
       const images = {
-        1: "images/no stopping anytime.png",
-        2: "images/slippery road.png",
+        1: "images/traffic light.png",
+        2: "images/q2-uneven-road.svg",
         3: "images/roundabout.png",
-        4: "images/merging trafficc.png",
+        4: "images/q4-two-way-traffic.svg",
         5: "images/narrow road.png",
         6: "images/right curve.png",
         10: "images/Pedestrian crossing.png",
         15: "images/pwd-parking.svg",
-        17: "images/traffic light.png",
+        17: "images/q17-flashing-red-signal.svg",
         18: "images/give-way.svg",
         20: "images/yield.svg",
         21: "images/height-3-5.svg",
         22: "images/speed-30.svg",
-        23: "images/stop line.png",
+        23: "images/q23-stop-sign.svg",
         26: "images/mc_1.png",
         27: "images/mc_2.png",
         28: "images/mc_3.png",
@@ -1017,11 +1004,11 @@
         38: "images/mc_13.png",
         39: "images/mc_14.png",
         40: "images/mc_15.png",
-        41: "images/center line.png",
+        41: "images/q41-double-solid-white-line.svg",
         42: "images/railroad crossing.png",
-        43: "images/stop line.png",
-        44: "images/bicycle lane.png",
-        45: "images/left curve.png",
+        43: "images/q43-stop-marking.svg",
+        44: "images/q44-bus-lane.svg",
+        45: "images/q45-right-chevron.svg",
         46: "images/pedestrian line.png",
         47: "images/rumble strips.png",
         49: "images/do not block intersection.png",
@@ -1080,7 +1067,7 @@
           <div class="progress-track" aria-label="Exam progress">
             <div class="progress-fill" style="--progress:${progress}"></div>
           </div>
-          ${visual ? `<div class="visual-wrap"><img src="${visual}" class="responsive-img" alt="Visual aid for this question" /></div>` : ''}
+          ${visual ? `<div class="visual-wrap"><img src="${visual}" class="responsive-img" alt="${q.visual_aid || "Visual aid for this question"}" /></div>` : ''}
           <h1 class="question-text">${q.question}</h1>
           ${q.options ? q.options.map((opt, i) => {
             const letter = typeof opt === "string" && /^[A-C]\./.test(opt) ? opt.slice(0, 1) : String.fromCharCode(65 + i);
