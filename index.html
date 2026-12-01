@@ -80,12 +80,87 @@
 
   <script>
     const categories = [
+      { name: "PDC 4 Wheels", count: 5 },
+      { name: "PDC Motorcycle", count: 2 },
+    ];
+
+    const pdcFourWheelCategories = [
       { name: "Republic Acts", count: 12 },
       { name: "Special Laws", count: 10 },
       { name: "Pavement Markings", count: 10, hasImages: true },
-      { name: "Road Signs", count: 10, hasImages: true },
+      { name: "Road Signs", count: 20, hasImages: true },
       { name: "Basic Driving", count: 28 },
-      { name: "Motorcycle Hand Signals", count: 17, hasImages: true },
+    ];
+
+    const pdcMcFirstExam = [
+      { number: 1, question: "Pinagbabawal ang pumarada dito, sa loob ng anim na metro. Ano ang tawag dito?", visual_aid: "Diamond-shaped traffic light warning sign" },
+      { number: 2, question: "Babala na mag dahan-dahan, Ano ang ibig sabihin nito?", visual_aid: "Triangular warning sign with two humps/uneven road" },
+      { number: 3, question: "Ang sasakyan na mas malapit sa circle ang dapat mauna, ano ang tawag dito?", visual_aid: "Triangular warning sign with roundabout/rotunda symbol" },
+      { number: 4, question: "Ano ang ibig sabihin nito?", visual_aid: "Triangular warning sign showing two-way traffic arrows" },
+      { number: 5, question: "Ano ang ibig sabihin nito?", visual_aid: "Triangular warning sign showing road narrows ahead" },
+      { number: 6, question: "Ano ang ibig sabihin nito?", visual_aid: "Triangular warning sign showing a curve/turn to the right" },
+      { number: 7, question: "Ano ang ibig sabihin ng double white line?", options: ["A. No overtaking", "B. separating lanes of traffic moving from opposite direction", "C. discourage overtaking"] },
+      { number: 8, question: "Saan kadalasan nakikita ang mga double solid yellow line? Mag bigay ng isang halimbawa." },
+      { number: 9, question: "Ano pa ang mga bawal gawin sa double solid yellow line, maliban sa no overtaking on both sides?" },
+      { number: 10, question: "Ano ang ibig sabihin nito?", visual_aid: "Triangular warning sign showing a pedestrian crossing" },
+      { number: 11, question: "Kapag ang isang sasakyan ay nasa loob na ng interseksyon, at ang isa naman ay nasa labas alin ang dapat na mauna?" },
+      { number: 12, question: "Kapag ang isang sasakyan ay nasa 4way lanes, at ang isa naman ay nasa 2way lanes, alin ang dapat na mauna? 2way or 4way lanes?" },
+      { number: 13, question: "Kapag ang isang sasakyan na manual transmission, ay pababa sa isang matarik na daan, saan mas ligtas ilagay ang kambyo upang hindi bumulusok?" },
+      { number: 14, question: "Kapag ang isang tawiran ng tao, o pedestrian lane ay walang stop light, alin ang may right of way?" },
+      { number: 15, question: "Bawal pumarada dito, Ano ang tawag dito?", visual_aid: "Blue square sign with a white wheelchair/PWD symbol" },
+      { number: 16, question: "Ayon sa Republic Act number 4136 ng section 35b, ilang kph dapat ang takbo sa mga interseksyon at matataong lugar?" },
+      { number: 17, question: "Ano ang ibig sabihin ng patay sindi or flashing red light?" },
+      { number: 18, question: "Ano ang ibig sabihin nito?", visual_aid: "Red circular prohibitory sign with two opposing arrows (give way to oncoming traffic)" },
+      { number: 19, question: "Pinapayagan ba ang pag overtake sa kanan kapag ang kalye ay mayroon dalawa o higit pang linya?" },
+      { number: 20, question: "Ano ang ibig sabihin ng pabaligtad na tatsulok or inverted triangle?" },
+      { number: 21, question: "Ano ang ibig sabihin nito?", visual_aid: "Red circular prohibitory sign with '3.5m' height limit" },
+      { number: 22, question: "Ano ang ibig sabihin nito?", visual_aid: "Red circular prohibitory sign with '30' speed limit" },
+      { number: 23, question: "Ano ang ibig sabihin nito?", visual_aid: "Red octagonal STOP sign" },
+      { number: 24, question: "Pinag babawal ang pumarada sa mga fire hydrant sa loob ng ilang metro?" },
+      { number: 25, question: "Pinagba bawal ang pumarada ng malapit sa mga interseksyon at mga tulay sa loob ng ilang metro?" },
+      { number: 41, question: "Ano ang tawag dito?", visual_aid: "Road illustration with a double solid white center line" },
+      { number: 42, question: "Ano ang tawag dito?", visual_aid: "Triangular warning sign with railroad crossing symbol" },
+      { number: 43, question: "Ano ang tawag dito?", visual_aid: "Road pavement marking with the word 'STOP' and a stop line" },
+      { number: 44, question: "Ano ang tawag dito?", visual_aid: "Blue rectangular sign with a bus icon and 'BUS' lane marking" },
+      { number: 45, question: "Nagbibigay babala na mag dahan-dahan dahil matalim ang kurbada, Ano ang tawag dito?", visual_aid: "White rectangular chevron sign with a black arrow pointing right" },
+      { number: 46, question: "Ang tawag dito ay pedestrian lane, kapag may nakita ka ng nakatapak dito, ano ang dapat mong gawin?", visual_aid: "Zebra crossing pavement marking" },
+      { number: 47, question: "Ano ang tawag dito?", visual_aid: "Horizontal rumble strips / speed reduction road markings" },
+      { number: 48, question: "Ano ang ibig sabihin ng double solid yellow line na mayroon broken white line sa gitna?" },
+      { number: 49, question: "Ang tawag dito ay DO NOT BLOCK INTERSECTION, ano ang mga bawal gawin sa loob ng yellow box?", visual_aid: "Yellow box junction pavement marking with an 'X' inside" },
+      { number: 50, question: "Ano ang tawag sa dalawang solid na linyang dilaw na may solid white line sa gitna?" },
+    ];
+
+    const pdcMcFinalExam = [
+      { number: 1, question: "Kapag ikaw ay paparating sa isang interseksyon; at may naka sabay kang huminto o tumigil alin ang dapat na mauna o magpa tuloy?" },
+      { number: 2, question: "Kung ikaw ay paparating pa lamang sa isang interseksyon; ngunit may Nakita ka ng nakahinto o naka tigil, alin ang dapat na mauna o magpa tuloy?", options: ["A. nasa kanan", "B. unang huminto", "C. paparating pa lang"] },
+      { number: 3, question: "Kung ikaw ay papalapit pa lamang sa isang rotunda, ngunit may Nakita ka ng mas malapit na dito, alin ang dapat paunahin?" },
+      { number: 4, question: "Kapag ang isang sasakyan ay nasa pribadong daan, at ang isa naman ay nasa pam publikong daan alin ang dapat na huminto?" },
+      { number: 5, question: "Ano ang dalawang klase ng dokumento ng iyong sasakyan ang dapat mong dala bago bumiyahe?" },
+      { number: 6, question: "Mag bigay ng isang uri ng kable na makikita sa iyong motorsiklo?" },
+      { number: 7, question: "Kapag ang isang pedestrian lane ay walang traffic o stop light alin ang mas priority na mauna?" },
+      { number: 8, question: "Kung ang head light low beam ay para lamang sa city driving at sa walang kasalubong, ano naman ang ilaw na ginagamit sa highway na may katamtamang bilis na wala kang kasalubong?" },
+      { number: 9, question: "Kung ang tail light ay kulay red, ano naman ang kulay ng brake light?" },
+      { number: 10, question: "Ano ang mga dapat mong tandaan at gawin bago mo ipihit ang iyong manibela pakaliwa man or pakanan?" },
+      { number: 11, question: "Kung ang tachometer ay para sa sukatan ng revolution per minute, ano naman ang tawag sa sukatan ng bilis?" },
+      { number: 12, question: "Ayon sa batas na may kinalaman sa pagmo-motor,(pertinent law.) pwede bang mag sakay sa harapan ng isang rider?" },
+      { number: 13, question: "Ano ang tawag sa kahon na ginagamit ng mga fast food deliveries, At kagaya pa nito?" },
+      { number: 14, question: "Ano ang tamang sukat ng mga kahon na ginagamit ng mga fast food deliveries at kagaya pa nito?" },
+      { number: 15, question: "Ano ang tawag sa kahon na nasa magka bilang gilid ng motorsiklo sa likuran?" },
+      { number: 16, question: "Ano ang tamang sukat ng dalawang kahon sa magka bilang gilid ng motorsiklo sa bandang likuran?" },
+      { number: 17, question: "Ang pag gamit ng cellphone ay mahigpit na ipinag babawal kahit na ikaw ay naka tigil sa trapik, Anong republic act number ito?" },
+      { number: 18, question: "Mahigpit na ipinagbabawal ang pag angkas sa likuran ng motor ang below 18 years old, maliban na lamang daw kung abot ng paa nya ang foot peg, nakakayakap ng 360 degrees at may suot na standard protective helmet, Anong R.A. number ito?" },
+      { number: 19, question: "Mahigpit na ipinag babawal ang pagmo motor ng lasing, ito ay may pagkaka kulong ng 3 buwan at may multang 20k upto 80k. Anong Republic Act number ito?" },
+      { number: 20, question: "Hindi pinapayagan ng ating batas ang tatlo sakay sa motorsiklo, at kung ito ay iyong lalabagin anong republic act number ang pwedeng ipataw sa iyo?" },
+      { number: 21, question: "Anong batas sa motorsiklo na mahigpit na ipinag babawal ang pagmo motor ng walang plaka, at gumamit ng nawawala o napulot na plaka? Anong R.A number ito?" },
+      { number: 22, question: "Ayon sa batas R.A.4136 section 35b, ilan kph ang dapat na bilis sa matataong lugar at mga interseksyon?" },
+      { number: 23, question: "Ito ay ganap ng batas, malayo man o malapit at kahit na anong uri ng kalye, dapat ay naka suot ka ng standard protective helmet. Anong R.A. number ito?" },
+      { number: 24, question: "Ito ay tinaguriang bible of the LTO, or the land transportation traffic code, mga batas na pinag sama sama upang maging maayos ang ating kalsada. Anong R.A. ito?" },
+      { number: 25, question: "Bago ka sumakay ng iyong motorsiklo, ano muna yung mga bagay na dapat mong gawin?" },
+      { number: 26, question: "Kung ikaw ay nagmo motor ng manual transmisyon, sa pababang daan or downhill, saan mas mainam ilagay ang kambyo upang mapigilan mo ang pag bulusok pababa?" },
+      { number: 27, question: "Bago mag start ng manual transmisyon na motor saan dapat nakalagay ang kambyo?" },
+      { number: 28, question: "Sa maka bagong motor na automatic transmisyon, paano ang tamang pag start ng makina or engine starting?" },
+      { number: 29, question: "Kung ang mga ilaw sa likod ng iyong motorsiklo ay ang mga sumusunod, brake light, signal light, ano pa ang kulang dito" },
+      { number: 30, question: "Kung ikaw ay medyo mabagal sa iyong pagmo-motor at hindi ka naman liliko, saan ka nararapat naka linya?" },
     ];
 
     const republicActsQuestions = [
@@ -511,128 +586,6 @@
             correct: 2
         },
     ]
-    const motorcycleHandSignals = [
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_1.png",
-        options: ["A. Left Turn", "B. Right Turn", "C. Stop"],
-        correct: 0
-    }, //1
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_2.png",
-        options: ["A. Slow Down", "B. Right Turn", "C. Pull Off"],
-        correct: 1
-    }, //2
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_3.png",
-        options: ["A. Stop", "B. Comfort Stop", "C. Fuel Stop"],
-        correct: 0
-    }, //3
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_4.png",
-        options: ["A. Speed Up", "B. Slow Down", "C. Follow Me"],
-        correct: 1
-    }, //4
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_5.png",
-        options: ["A. Speed Up", "B. Ride Staggered", "C. Double File"],
-        correct: 0
-    }, //5
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_6.png",
-        options: ["A. Hazard in Road", "B. Police Ahead", "C. Pull Off"],
-        correct: 0
-    }, //6
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_7.png",
-        options: ["A. Follow Me", "B. Left Turn", "C. Speed Up"],
-        correct: 0
-    }, //7
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_8.png",
-        options: ["A. Pull Off", "B. Come Around / Take the Lead", "C. Right Turn"],
-        correct: 1
-    }, //8
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_9.png",
-        options: ["A. Pull Off", "B. Fuel Stop", "C. Hazard in Road"],
-        correct: 0
-    }, //9
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_10.png",
-        options: ["A. Double File", "B. Ride Staggered", "C. Single File"],
-        correct: 2
-    }, //10
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_11.png",
-        options: ["A. Single File", "B. Double File", "C. Ride Staggered"],
-        correct: 1
-    }, //11
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_12.png",
-        options: ["A. Ride Staggered", "B. Double File", "C. Follow Me"],
-        correct: 0
-    }, //12
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_13.png",
-        options: ["A. Fuel Stop", "B. Refreshment Stop", "C. Comfort Stop"],
-        correct: 0
-    }, //13
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_14.png",
-        options: ["A. Stop", "B. Comfort Stop", "C. Pull Off"],
-        correct: 1
-    }, //14
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_15.png",
-        options: ["A. Refreshment Stop", "B. Fuel Stop", "C. Police Ahead"],
-        correct: 0
-    }, //15
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_16.png",
-        options: ["A. Turn Signal On", "B. Left Turn", "C. Right Turn"],
-        correct: 0
-    }, //16
-
-    {
-        question: "MOTORCYCLE HAND SIGNALS: What does this motorcycle hand signal mean?",
-        image: "images/mc_17.png",
-        options: ["A. Hazard in Road", "B. Police Ahead", "C. Follow Me"],
-        correct: 1
-    } //17
-
-];
     let state = {
       step: 'menu',
       score: 0,
@@ -656,12 +609,19 @@
     }
 
     function startCategory(cat) {
+      if (cat.name === "PDC 4 Wheels") {
+        renderPdcFourWheelMenu();
+        return;
+      }
+      if (cat.name === "PDC Motorcycle") {
+        renderPdcMotorcycleMenu();
+        return;
+      }
       const questions = cat.name === "Republic Acts" ? republicActsQuestions :
                         cat.name === "Special Laws" ? specialLawsQuestions :
                         cat.name === "Basic Driving" ? situationalQuestions :
                         cat.name === "Pavement Markings" ? pavementMarkings :
                         cat.name === "Road Signs" ? roadMarkings :
-                        cat.name === "Motorcycle Hand Signals" ? motorcycleHandSignals :
                         Array.from({ length: cat.count }, () => sampleQuestion);
 
       state = {
@@ -672,6 +632,68 @@
         selected: null,
         answered: false,
         currentCategory: cat,
+        questions,
+      };
+      renderQuiz();
+    }
+
+    function renderPdcFourWheelMenu() {
+      document.getElementById('app').innerHTML = `
+        <h2>PDC 4 Wheels</h2>
+        <div class="categories">
+          ${pdcFourWheelCategories.map(cat => `
+            <button class="category-btn" onclick='startCategory(${JSON.stringify(cat)})'>${cat.name.toUpperCase()}</button>
+          `).join('')}
+          <button class="action-btn" onclick="renderMenu()">Back</button>
+        </div>
+      `;
+    }
+
+    function renderPdcMotorcycleMenu() {
+      document.getElementById('app').innerHTML = `
+        <h2>PDC Motorcycle</h2>
+        <div class="categories">
+          <button class="category-btn" onclick="startPdcMotorcycleExam('first')">1ST EXAM</button>
+          <button class="category-btn" onclick="startPdcMotorcycleExam('final')">FINAL EXAM</button>
+          <button class="action-btn" onclick="renderMenu()">Back</button>
+        </div>
+      `;
+    }
+
+    function getPdcMcImage(q) {
+      const images = {
+        1: "images/no stopping anytime.png",
+        2: "images/slippery road.png",
+        3: "images/roundabout.png",
+        4: "images/merging trafficc.png",
+        5: "images/narrow road.png",
+        6: "images/right curve.png",
+        10: "images/Pedestrian crossing.png",
+        15: "images/no parking.png",
+        18: "images/no uturnn.png",
+        23: "images/stop line.png",
+        41: "images/center line.png",
+        42: "images/railroad crossing.png",
+        43: "images/stop line.png",
+        44: "images/bicycle lane.png",
+        45: "images/left curve.png",
+        46: "images/pedestrian line.png",
+        47: "images/rumble strips.png",
+        49: "images/do not block intersection.png",
+      };
+      return images[q.number] || null;
+    }
+
+    function startPdcMotorcycleExam(exam) {
+      const questions = exam === "first" ? pdcMcFirstExam : pdcMcFinalExam;
+      state = {
+        ...state,
+        step: "quiz",
+        score: 0,
+        index: 0,
+        selected: null,
+        answered: false,
+        currentCategory: { name: exam === "first" ? "PDC Motorcycle 1st Exam" : "PDC Motorcycle Final Exam", count: questions.length, hasImages: true },
         questions,
       };
       renderQuiz();
@@ -700,16 +722,18 @@
 
     function renderQuiz() {
       const q = state.questions[state.index];
+      const pdcImage = state.currentCategory.name.startsWith("PDC Motorcycle") ? getPdcMcImage(q) : null;
       const html = `
         <h2>Question ${state.index + 1} / ${state.questions.length}</h2>
         <p>${q.question}</p>
+        ${pdcImage ? `<img src="${pdcImage}" class="responsive-img" alt="Question visual" />` : ''}
         ${state.currentCategory.hasImages && q.image ? `<img src="${q.image}" class="responsive-img" alt="Question visual" />` : ''}
-        ${q.options.map((opt, i) => `
+        ${q.options ? q.options.map((opt, i) => `
           <button class="option-btn ${state.answered ? (i === q.correct ? 'correct' : i === state.selected ? 'incorrect' : '') : ''}" onclick='handleAnswer(${i})' ${state.answered ? 'disabled' : ''}>
             ${opt}
           </button>
-        `).join('')}
-        ${state.answered ? `<button class="action-btn" onclick="nextQuestion()">Next</button>` : ''}
+        `).join('') : ''}
+        ${q.options ? (state.answered ? `<button class="action-btn" onclick="nextQuestion()">Next</button>` : '') : `<button class="action-btn" onclick="nextQuestion()">Next</button>`}
       `;
       document.getElementById('app').innerHTML = html;
     }
