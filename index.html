@@ -279,12 +279,34 @@
       border-radius: 16px;
       background: #fafcff;
     }
+    .visual-wrap.hand-signal-visual {
+      min-height: 0;
+      gap: 8px;
+      padding: 12px;
+    }
     img.responsive-img {
       max-width: 220px;
       max-height: 180px;
       width: auto;
       height: auto;
       object-fit: contain;
+    }
+    img.responsive-img.hand-signal-img {
+      max-width: min(250px, 72vw);
+      max-height: 220px;
+    }
+    .hand-signal-caption {
+      max-width: 44ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 650;
+      line-height: 1.4;
+      text-align: center;
+    }
+    .question-text.hand-signal-text,
+    .question-translation.hand-signal-text {
+      text-align: center;
     }
     .quiz-actions {
       display: flex;
@@ -984,32 +1006,32 @@
         1: "images/traffic light.png",
         2: "images/slippery road.png",
         3: "images/roundabout.png",
-        4: "images/q4-two-way-traffic.svg",
+        4: "images/q4-two-way-traffic-ahead.png",
         5: "images/q5-road-narrows-right.svg",
         6: "images/right curve.png",
-        10: "images/q10-road-works.svg",
-        15: "images/pwd-parking.svg",
+        10: "images/q10-road-works-ahead.jpg",
+        15: "images/q15-pwd-parking.jpg",
         17: "images/q17-flashing-red-signal.svg",
         18: "images/q18-no-entry.svg",
         20: "images/yield.svg",
         21: "images/height-3-5.svg",
         22: "images/speed-30.svg",
         23: "images/q23-stop-sign.svg",
-        26: "images/mc_2.png",
-        27: "images/mc_1.png",
-        28: "images/mc_3.png",
-        29: "images/mc_7.png",
-        30: "images/mc_17.png",
-        31: "images/mc_9.png",
-        32: "images/mc_10.png",
-        33: "images/mc_11.png",
-        34: "images/mc_4.png",
-        35: "images/mc_5.png",
-        36: "images/mc_6.png",
-        37: "images/mc_14.png",
-        38: "images/mc_13.png",
-        39: "images/mc_15.png",
-        40: "images/mc_8.png",
+        26: "images/hand-signals/mc_2.png",
+        27: "images/hand-signals/mc_1.png",
+        28: "images/hand-signals/mc_3.png",
+        29: "images/hand-signals/mc_7.png",
+        30: "images/hand-signals/mc_17.png",
+        31: "images/hand-signals/mc_9.png",
+        32: "images/hand-signals/mc_10.png",
+        33: "images/hand-signals/mc_11.png",
+        34: "images/hand-signals/mc_4.png",
+        35: "images/hand-signals/mc_5.png",
+        36: "images/hand-signals/mc_6.png",
+        37: "images/hand-signals/mc_14.png",
+        38: "images/hand-signals/mc_13.png",
+        39: "images/hand-signals/mc_15.png",
+        40: "images/hand-signals/mc_8.png",
         41: "images/no overtaking-left-uturn.png",
         42: "images/railroad crossing.png",
         43: "images/q43-stop-marking.svg",
@@ -1066,6 +1088,7 @@
       const pdcImage = state.currentCategory.name === "PDC Motorcycle 1st Exam" ? getPdcMcImage(q) : null;
       const progress = (state.index + 1) / state.questions.length;
       const visual = pdcImage || (state.currentCategory.hasImages && q.image ? q.image : null);
+      const handSignal = Boolean(pdcImage && pdcImage.includes("/hand-signals/"));
       const html = `
         <section class="screen quiz-card">
           <div class="quiz-topline">
@@ -1075,9 +1098,9 @@
           <div class="progress-track" aria-label="Exam progress">
             <div class="progress-fill" style="--progress:${progress}"></div>
           </div>
-          ${visual ? `<div class="visual-wrap"><img src="${visual}" class="responsive-img" alt="${q.visual_aid || "Visual aid for this question"}" /></div>` : ''}
-          <h1 class="question-text">${q.question}</h1>
-          ${q.tagalog ? `<p class="question-translation">${q.tagalog}</p>` : ''}
+          ${visual ? `<div class="visual-wrap${handSignal ? ' hand-signal-visual' : ''}"><img src="${visual}" class="responsive-img${handSignal ? ' hand-signal-img' : ''}" alt="${q.visual_aid || "Visual aid for this question"}" />${handSignal ? `<p class="hand-signal-caption">${q.visual_aid}</p>` : ''}</div>` : ''}
+          <h1 class="question-text${handSignal ? ' hand-signal-text' : ''}">${q.question}</h1>
+          ${q.tagalog ? `<p class="question-translation${handSignal ? ' hand-signal-text' : ''}">${q.tagalog}</p>` : ''}
           ${q.options ? q.options.map((opt, i) => {
             const letter = typeof opt === "string" && /^[A-C]\./.test(opt) ? opt.slice(0, 1) : String.fromCharCode(65 + i);
             const label = typeof opt === "string" && /^[A-C]\./.test(opt) ? opt.slice(3) : opt;
