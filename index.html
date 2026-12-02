@@ -136,6 +136,18 @@
       border-color: #a9c2f4;
       box-shadow: 0 18px 44px rgba(31, 59, 106, 0.13);
     }
+    .category-card-home {
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .category-card-home .category-card-copy { max-width: 34ch; }
+    .category-card-home .card-title { font-size: 24px; }
+    .category-card-home .card-meta {
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.45;
+    }
     .category-card:focus-visible, .exam-card:focus-visible,
     .category-btn:focus-visible, .option-btn:focus-visible, .action-btn:focus-visible {
       outline: 3px solid rgba(36, 107, 253, 0.28);
@@ -918,7 +930,7 @@
           <p class="screen-intro">Select a PDC category to begin a guided practice exam.</p>
           <div class="categories">
           ${categories.map(cat => `
-            <button class="category-card" onclick='startCategory(${JSON.stringify(cat)})'>
+            <button class="category-card category-card-home" onclick='startCategory(${JSON.stringify(cat)})'>
               <span class="category-card-copy">
                 <span class="card-title">${cat.name}</span>
                 <span class="card-meta">${cat.name === "PDC Motorcycle" ? "1st Exam and Final Exam" : "Republic Acts, laws, markings, signs, and driving"}</span>
