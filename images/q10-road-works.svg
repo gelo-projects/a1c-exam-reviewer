@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Road works warning sign">
+  <path d="M90 12 168 158H12Z" fill="#fff" stroke="#d71920" stroke-width="10" stroke-linejoin="round"/>
+  <path d="m88 59-15 33m15-33 20 24m-20-24 2 38m-3-37-22 8" fill="none" stroke="#222" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="89" cy="50" r="8" fill="#222"/>
+  <path d="m69 95 35 3m-38 7 42 3m-46 6 50 3" stroke="#222" stroke-width="6" stroke-linecap="round"/>
+</svg>
